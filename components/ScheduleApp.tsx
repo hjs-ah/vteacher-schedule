@@ -240,9 +240,6 @@ export default function ScheduleApp() {
             <button className={styles.themeBtn} onClick={toggleTheme} aria-label="Toggle theme">
               {theme === "light" ? "🌙" : "☀️"}
             </button>
-            <button className={styles.diagBtn} onClick={runDiagnostic} title="Check data connection">
-              {diagStatus === "checking" ? "…" : diagStatus === "ok" ? "✓" : diagStatus === "error" ? "!" : "⚙"}
-            </button>
           </div>
         </div>
       </header>
