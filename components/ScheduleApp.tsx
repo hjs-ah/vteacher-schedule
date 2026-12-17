@@ -83,7 +83,7 @@ export default function ScheduleApp() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("vow-theme-v2") as "light" | "dark" | null;
+      const saved = localStorage.getItem("vow-theme-v3") as "light" | "dark" | null;
       if (saved) { setTheme(saved); document.documentElement.setAttribute("data-theme", saved); }
     } catch {}
   }, []);
@@ -92,7 +92,7 @@ export default function ScheduleApp() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("vow-theme-v2", next); } catch {}
+    try { localStorage.setItem("vow-theme-v3", next); } catch {}
   };
 
   const toggleClassFilter = (ct: ClassType) => {

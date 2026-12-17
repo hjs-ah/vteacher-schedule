@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               (function() {
                 try {
-                  var t = localStorage.getItem('vow-theme-v2') || 'light';
+                  var t = localStorage.getItem('vow-theme-v3') || 'light';
                   document.documentElement.setAttribute('data-theme', t);
                 } catch(e) {}
               })();
