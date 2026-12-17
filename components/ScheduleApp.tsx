@@ -17,7 +17,7 @@ type MonthModal = { year: number; month: number; entries: ScheduleEntry[] };
 type DiagStatus = "idle" | "checking" | "ok" | "error";
 
 export default function ScheduleApp() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [viewMode, setViewMode] = useState<ViewMode>("calendar");
   const [monthCount, setMonthCount] = useState<1 | 2 | 3 | 6>(1);
   const [classFilters, setClassFilters] = useState<Set<ClassType>>(new Set());
@@ -73,6 +73,12 @@ export default function ScheduleApp() {
     const targetMonthIndex = y === baseYear ? baseMonth : 1;
     const total = (y - baseYear) * 12 + targetMonthIndex - baseMonth;
     setMonthOffset(total);
+  };
+
+  // Month filter: jump to a month within the selected year.
+  const selectedMonth = monthSlots[0].month;
+  const handleSelectMonth = (m: number) => {
+    setMonthOffset((selectedYear - baseYear) * 12 + m - baseMonth);
   };
 
   useEffect(() => {
@@ -264,6 +270,17 @@ export default function ScheduleApp() {
                 onClick={() => handleSelectYear(y)}
                 aria-pressed={selectedYear === y}
               >{y}</button>
+            ))}
+          </div>
+          <div className={styles.monthChips} role="group" aria-label="Filter by month">
+            {MONTH_NAMES.map((name, i) => (
+              <button
+                key={name}
+                className={`${styles.yearChip} ${styles.monthChip} ${selectedMonth === i + 1 ? styles.yearChipActive : ""}`}
+                onClick={() => handleSelectMonth(i + 1)}
+                aria-pressed={selectedMonth === i + 1}
+                aria-label={name}
+              >{name.slice(0, 3)}</button>
             ))}
           </div>
         </div>

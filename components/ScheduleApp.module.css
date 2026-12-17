@@ -165,20 +165,24 @@
   flex-shrink: 0;
 }
 .filterChips {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 10.75rem);
+  flex: 1;
+  min-width: 0;
   gap: 0.35rem;
-  flex-wrap: wrap;
   align-items: center;
 }
 .chip {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.32rem;
+  width: 100%;
   font-family: 'DM Sans', sans-serif;
   font-size: 0.72rem;
   font-weight: 500;
-  padding: 0.28rem 0.65rem;
-  border-radius: 4px;
+  padding: 0.28rem 0.5rem;
+  border-radius: 0;
   border: 1px solid var(--border-medium);
   background: var(--bg-primary);
   color: var(--text-secondary);
@@ -193,8 +197,9 @@
   font-family: 'DM Sans', sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
+  width: 100%;
   padding: 0.28rem 0.6rem;
-  border-radius: 4px;
+  border-radius: 0;
   border: 1px solid var(--border-medium);
   background: var(--bg-tertiary);
   color: var(--text-secondary);
@@ -444,8 +449,10 @@
   font-family: 'DM Sans', sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.38rem 0.95rem;
-  border-radius: 999px;
+  width: 4.25rem;
+  padding: 0.38rem 0;
+  text-align: center;
+  border-radius: 0;
   border: 1px solid var(--border-medium);
   background: var(--bg-card);
   color: var(--text-secondary);
@@ -458,4 +465,28 @@
   background: var(--text-primary);
   color: var(--bg-primary);
   border-color: var(--text-primary);
+}
+
+/* ── Month filter (sits right of the year chips on desktop) ── */
+.monthChips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-left: 0.5rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border-medium);
+}
+.monthChip { width: 3rem; padding: 0.38rem 0; font-size: 0.74rem; }
+
+@media (max-width: 640px) {
+  .monthChips {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .monthChip { width: 100%; }
+  .filterChips { grid-template-columns: repeat(2, 1fr); }
 }
